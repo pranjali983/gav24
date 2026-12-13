@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Smart Gav App</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'Segoe UI',Arial;background:#0F0F0F;color:#111;padding-bottom:90px}
+.app-top{background:#000;color:white;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
+.app-top b{font-size:22px}.app-top b span{color:#FFD600}
+.app-top .icons{font-size:22px;display:flex;gap:12px}
+.app-top .icons span{background:#222;padding:7px 10px;border-radius:50%}
+.hero-app{background:linear-gradient(135deg,#7C4DFF,#FF0080,#FF8A00);padding:22px 16px 30px;color:white;border-radius:0 0 30px 30px;text-align:center}
+.hero-app h1{font-size:32px;line-height:1.1;text-shadow:2px 2px 0 #000}
+.hero-app p{margin-top:6px;font-size:14px;opacity:.95}
+.hero-btns{display:flex;gap:10px;justify-content:center;margin-top:14px}
+.hero-btns button{border:none;padding:11px 18px;border-radius:25px;font-weight:900;font-size:14px;cursor:pointer}
+.yellow{background:#FFD600}.pink{background:#FF0080;color:white}
+.stats{display:flex;gap:10px;margin:14px 16px}
+.stat{flex:1;background:white;border-radius:18px;padding:12px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.stat b{font-size:20px;display:block}.stat span{font-size:11px;color:#666}
+.story-bar{display:flex;gap:12px;overflow-x:auto;padding:10px 16px}
+.story{text-align:center;min-width:68px}
+.story img{width:62px;height:62px;border-radius:50%;border:3px solid #FF0080;object-fit:cover;padding:2px;background:white}
+.story p{font-size:11px;font-weight:700;margin-top:3px}
+.story.live img{border-color:#00E676}
+.section{margin:16px}
+.section h2{font-size:20px;margin-bottom:10px}
+.trend{background:linear-gradient(90deg,#FF1744,#FF9100);color:white;padding:12px;border-radius:14px;font-weight:900;font-size:14px;text-align:center}
+.card-app{background:white;border-radius:20px;overflow:hidden;margin-bottom:16px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.card-app img{width:100%;height:240px;object-fit:cover}
+.card-pad{padding:14px}
+.card-pad h3{font-size:18px}
+.card-pad p{font-size:13px;color:#666;margin:4px 0}
+.badge{display:inline-block;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:900;color:white;margin-bottom:6px}
+.red{background:#FF1744}.orange{background:#FF9100}.green{background:#00C853}
+.actions{display:flex;gap:8px;margin-top:10px}
+.actions button{flex:1;padding:10px;border:none;border-radius:12px;font-weight:900;font-size:13px;cursor:pointer}
+.like{background:#FFE0E0}.cmt{background:#E3F2FD}.share{background:#E8F5E9}.voice{background:#FF0080;color:white;width:100%;margin-top:8px;padding:11px;border:none;border-radius:12px;font-weight:900;cursor:pointer}
+.comment-box{display:none;margin-top:10px}.comment-box input{width:100%;padding:10px;border:2px solid #000;border-radius:10px}
+/* AI MITRA */
+.ai-box{background:linear-gradient(135deg,#000,#7C4DFF);color:white;padding:20px;border-radius:22px;margin:16px;text-align:center;border:3px solid #FFD600}
+.ai-box h2{color:#FFD600;font-size:22px}
+.ai-chat{background:white;color:#000;border-radius:14px;padding:12px;margin-top:12px;text-align:left;min-height:70px;font-size:14px}
+.ai-box input{width:100%;padding:13px;border-radius:12px;border:none;margin-top:10px;font-size:14px}
+.ai-box button{background:#FFD600;border:none;padding:12px;border-radius:12px;font-weight:900;width:100%;margin-top:8px;cursor:pointer}
+/* SHETI APP */
+.sheti-app{background:#E8F5E9;padding:18px;border-radius:22px;margin:16px;border:3px solid #2E7D32}
+.sheti-app h2{color:#2E7D32;text-align:center;font-size:22px}
+.s-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.s-mini{background:white;padding:14px;border-radius:16px;text-align:center;box-shadow:0 3px 10px #ccc}
+.s-mini .big{font-size:36px}.s-mini h3{font-size:15px;margin:5px 0}.s-mini p{font-size:12px;color:#555}
+.s-mini button{background:#2E7D32;color:white;border:none;padding:9px;border-radius:10px;width:100%;font-weight:900;margin-top:6px;cursor:pointer}
+.s-mini input{width:100%;padding:9px;border:2px solid #000;border-radius:9px;margin:4px 0}
+/* REELS */
+.reels-app{background:#000;color:white;padding:18px;border-radius:22px;margin:16px}
+.reels-app h2{color:#FFD600}
+.reel-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.reel{position:relative;border-radius:16px;overflow:hidden;border:2px solid #FFD600}
+.reel img{width:100%;height:210px;object-fit:cover}
+.reel span{position:absolute;bottom:8px;left:8px;font-size:11px;font-weight:900;background:rgba(0,0,0,.6);padding:5px 8px;border-radius:8px}
+.play{position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);font-size:38px}
+/* GAME */
+.game-app{background:linear-gradient(135deg,#000,#7C4DFF);color:white;padding:20px;border-radius:22px;margin:16px;text-align:center;border:3px solid #FFD600}
+.game-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.g-card{background:white;color:#000;padding:14px;border-radius:14px;cursor:pointer;font-weight:700;font-size:13px}
+.g-card .emoji{font-size:32px;display:block}
+.g-card.solved{background:#00E676;color:white}
+/* FORM */
+.form-app{background:#FFF176;padding:18px;border-radius:22px;margin:16px;border:3px dashed #FF0080}
+.form-app input,.form-app select{width:100%;padding:13px;margin:6px 0;border:2px solid #000;border-radius:12px}
+.form-app button{width:100%;padding:14px;background:#FF0080;color:white;border:none;border-radius:12px;font-weight:900;margin-top:8px;cursor:pointer}
+/* BOTTOM NAV - APP SARKHA! */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:10px 0 14px;box-shadow:0 -4px 15px rgba(0,0,0,.2);z-index:200;border-radius:20px 20px 0 0}
+.bottom-nav div{text-align:center;font-size:11px;font-weight:900;cursor:pointer;color:#666}
+.bottom-nav div.active{color:#FF0080}
+.bottom-nav .ic{font-size:26px;display:block}
+.center-btn{background:#FF0080;color:white!important;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;margin-top:-28px;box-shadow:0 5px 15px #FF0080}
+.float-voice{position:fixed;bottom:95px;right:14px;z-index:201;background:#000;color:white;border:3px solid #FFD600;padding:13px;border-radius:50%;font-size:22px;cursor:pointer}
+.heart{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:90px;z-index:999;pointer-events:none;display:none}
+.sos{background:#FF1744;color:white;border:none;padding:12px;border-radius:14px;width:100%;font-weight:900;font-size:16px;margin-top:10px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<!-- TOP APP BAR -->
+<div class="app-top"><b>▶ Smart<span>Gav</span> 🌾</b><div class="icons"><span onclick="bol('नोटिफिकेशन आले आहेत')">🔔</span><span onclick="bol('तुमची प्रोफाइल')">👤</span></div></div>
+
+<div class="hero-app">
+<h1>🌾 SMART GAV<br>LOKANCHI SAMSYA</h1>
+<p>Baburdi Ghumat • Lok Boltay, Gav Badaltoy! ❤️ 12.5K Followers</p>
+<div class="hero-btns">
+<button class="yellow" onclick="bol('नमस्कार! स्मार्ट गाव मध्ये तुमचे स्वागत आहे!')">🔊 HE AIKA!</button>
+<button class="pink" onclick="followHero(this)">⭐ FOLLOW</button>
+<button class="yellow" onclick="alert('📱 App Install karayche aahe? Chrome madhe 3 dot > Add to Home Screen daba!')">📲 APP INSTALL</button>
+</div>
+</div>
+
+<div class="stats">
+<div class="stat"><b>1.2K</b><span>🔥 VIRAL Samsya</span></div>
+<div class="stat"><b>₹ 45</b><span>🧅 Kanda Bhav</span></div>
+<div class="stat"><b>32°C</b><span>☀️ Aaj Havaman</span></div>
+<div class="stat"><b>98%</b><span>✅ Gav Khush</span></div>
+</div>
+
+<!-- STORY -->
+<div class="story-bar">
+<div class="story live" onclick="bol('सरपंच लाईव्ह आहेत')"><img src="pani.jpg"><p>🔴 Sarpanch</p></div>
+<div class="story" onclick="bol('पाण्याची स्टोरी')"><img src="pani.jpg"><p>💧 Pani</p></div>
+<div class="story" onclick="bol('रस्त्याची स्टोरी')"><img src="rasta.jpg"><p>🛣️ Rasta</p></div>
+<div class="story" onclick="bol('लाईट ची स्टोरी')"><img src="light.jpg"><p>💡 Light</p></div>
+<div class="story" onclick="bol('शेतीची स्टोरी')"><img src="pani.jpg"><p>🌾 Sheti</p></div>
+<div class="story" onclick="bol('तुमची स्टोरी टाका')"><img src="https://via.placeholder.com/100"><p>➕ Tumchi</p></div>
+</div>
+
+<!-- 🤖 AI SHETKARI MITRA - KONAKADECH NAHI! -->
+<div class="ai-box">
+<h2>🤖 AI SHETKARI MITRA - Tujha Dost!</h2>
+<p>Bolun vichar! AI Marathi madhe uttar denar!</p>
+<div class="ai-chat" id="aiChat">🤖 Namaskar! Mi tujha AI Mitra! Mala vichar - "Kanda pivla ka zala?" / "Udya paus aahe ka?" / "Kanda la bhav kay aahe?"</div>
+<input id="aiInput" placeholder="Eg: Maza kanda pivla zala, kay karu?">
+<button onclick="askAI()">🤖 AI la Vichar</button>
+<button onclick="voiceAI()" style="background:#FF0080;color:white">🎤 Bolun Vichar</button>
+</div>
+
+<div class="section"><div class="trend">🔥 TRENDING: Panyachi Samsya - 1.2K lokanni baghitli! VIRAL!</div></div>
+
+<div class="section">
+<h2>📢 Gavkaryanchya Samsya 👇</h2>
+<div id="list">
+<div class="card-app"><img src="pani.jpg" ondblclick="likeDouble(this)"><div class="card-pad"><span class="badge red">🔥 VIRAL 1.2K Views</span><h3>💧 Panyachi Samsya - Ward No. 2</h3><p>👤 Priya • 2 tas aadhi • 📍 Baburdi Ghumat</p><p>3 divas pasun pani aale nahi.</p>
+<div class="actions"><button class="like" onclick="likeBtn(this)">❤️ <span>245</span></button><button class="cmt" onclick="toggleCmt(this)">💬 Comment</button><button class="share" onclick="shareIt('Pani')">↗️ Share</button></div>
+<button class="voice" onclick="bol('पाण्याची समस्या, वॉर्ड नंबर दोन, तीन दिवसांपासून पाणी आले नाही')">🔊 Aika</button>
+<div class="comment-box"><input placeholder="Comment liha..." onkeydown="if(event.key==='Enter'){addCmt(this)}"><div>💬 Ramesh: Ho kharach!</div></div>
+</div></div>
+
+<div class="card-app"><img src="rasta.jpg" ondblclick="likeDouble(this)"><div class="card-pad"><span class="badge orange">🟠 KAM CHALU</span><h3>🛣️ Rastyat Khadda - Main Road</h3><p>👤 Rahul • 5 tas aadhi</p><p>Shale javal khadda aahe.</p>
+<div class="actions"><button class="like" onclick="likeBtn(this)">❤️ <span>189</span></button><button class="cmt" onclick="toggleCmt(this)">💬 Comment</button><button class="share" onclick="shareIt('Rasta')">↗️ Share</button></div>
+<button class="voice" onclick="bol('रस्त्यात खड्डा आहे, शाळेजवळ, काम चालू आहे')">🔊 Aika</button>
+<div class="comment-box"><input placeholder="Comment liha..." onkeydown="if(event.key==='Enter'){addCmt(this)}"><div></div></div>
+</div></div>
+
+<div class="card-app"><img src="kachra.jpg" ondblclick="likeDouble(this)"><div class="card-pad"><span class="badge green">✅ SOLVED</span><h3>🗑️ Kachra Uchal la - Bus Stand</h3><p>👤 Sarpanch • 2 divas aadhi</p><p>Kachra uchalala gela.</p>
+<div class="actions"><button class="like" onclick="likeBtn(this)">❤️ <span>312</span></button><button class="cmt" onclick="toggleCmt(this)">💬 Comment</button><button class="share" onclick="shareIt('Kachra')">↗️ Share</button></div>
+<button class="voice" onclick="bol('बस स्टँड वरचा कचरा उचलला गेला, समस्या सुटली')">🔊 Aika</button>
+<div class="comment-box"><input placeholder="Comment liha..." onkeydown="if(event.key==='Enter'){addCmt(this)}"><div>💬 Gavkari: Dhanyawad! 🙏</div></div>
+</div></div>
+</div>
+</div>
+
+<!-- 🌾 SHETI APP - SHETKARYA SATHI! -->
+<div class="sheti-app" id="sheti">
+<h2>🌾 SMART SHETI - Shetkari Khush! 🌾</h2>
+<p style="text-align:center;font-size:13px;">Shetichya Saglya Samsyanvar Upay! ⭐ 4.9 Rating</p>
+<div class="s-grid">
+<div class="s-mini"><div class="big">🌦️</div><h3>Havaman - 7 Divas</h3><p id="havaman">Aaj: 32°C Un<br>Udya: Paus!</p><button onclick="havaman()">Bagha</button><button onclick="bol('आज ऊन आहे, उद्या हलका पाऊस पडणार आहे')" style="background:#FF0080">🔊 Aika</button></div>
+<div class="s-mini"><div class="big">💸</div><h3>LIVE Mandi Bhav 🔥</h3><p>🧅 Kanda ₹45 ⬆️<br>🍅 Tomato ₹12<br>🌾 Jowar ₹32</p><button onclick="bol('आज कांद्याला पंचेचाळीस रुपये भाव आहे')">🔊 Bhav Aika</button></div>
+<div class="s-mini"><div class="big">🛒</div><h3>Direct Vikri</h3><input id="pikNav" placeholder="Pik: Kanda"><input id="pikBhav" type="number" placeholder="Bhav ₹"><button onclick="vikriAdd()">Vikrila Theva</button><p id="vikriList"></p></div>
+<div class="s-mini"><div class="big">🧑‍🌾</div><h3>Krishi Doctor AI</h3><p>Panacha photo taka, rog + aushadh milel!</p><input type="file"><button onclick="doctorAI()">🩺 Doctor la Dakhva</button></div>
+<div class="s-mini"><div class="big">💧</div><h3>Pani Calculator</h3><p>Mati: 30% Koradi<br>Aaj pani dya!</p><button onclick="alert('Pani Chalu Zale!')">Pani Chalu</button></div>
+<div class="s-mini"><div class="big">🐗</div><h3>Janavar Alert</h3><p id="janavar">Shant Aahe...</p><button onclick="janavarAlert()">Tapasa</button></div>
+<div class="s-mini"><div class="big">🚜</div><h3>Tractor Booking</h3><p>Udya sakali 8 vajta tractor hava?</p><button onclick="bookTractor()">🚜 Book Kara</button></div>
+<div class="s-mini"><div class="big">🛡️</div><h3>Pik Vima + Yojana</h3><p>PM Kisan ₹6000<br>Vima ₹1 madhe</p><button onclick="bol('पी एम किसान मधून सहा हजार रुपये मिळतात')">🔊 Aika</button></div>
+</div>
+<button class="sos" onclick="alert('🚨 SOS! Sarpanch la call jatoy... 98220 12345')">🚨 SOS - SARPANCH LA CALL KARA</button>
+</div>
+
+<!-- REELS -->
+<div class="reels-app" id="reels">
+<h2>▶️ GAV REELS - VIRAL! 🔥</h2>
+<div class="reel-grid">
+<div class="reel" onclick="bol('पाण्याची समस्या');showHeart()"><img src="pani.jpg"><span class="play">▶️</span><span>💧 Pani • 5.2K</span></div>
+<div class="reel" onclick="bol('रस्त्याचा खड्डा');showHeart()"><img src="rasta.jpg"><span class="play">▶️</span><span>🛣️ Rasta • 3.1K</span></div>
+<div class="reel" onclick="bol('शेती, शेतकरी खुश आहे');showHeart()"><img src="pani.jpg"><span class="play">▶️</span><span>🌾 Sheti • 8.9K 🔥</span></div>
+<div class="reel" onclick="bol('गाव स्वच्छ झाले');showHeart()"><img src="kachra.jpg"><span class="play">▶️</span><span>🗑️ Swachh • 2.4K</span></div>
+</div>
+</div>
+
+<div class="game-app" id="game">
+<h2>🎮 SMART SARPANCH GAME</h2>
+<p>Tu Sarpanch! Solve kar!</p>
+<div style="background:white;color:#000;display:inline-block;padding:8px 18px;border-radius:12px;font-weight:900;margin-top:8px">🏆 Score: <span id="score">0</span> | Solved: <span id="solved">0</span>/6</div>
+<div class="game-grid">
+<div class="g-card" onclick="solveGame(this,10)"><span class="emoji">💧</span>Pani +10</div>
+<div class="g-card" onclick="solveGame(this,20)"><span class="emoji">🛣️</span>Rasta +20</div>
+<div class="g-card" onclick="solveGame(this,15)"><span class="emoji">💡</span>Light +15</div>
+<div class="g-card" onclick="solveGame(this,10)"><span class="emoji">🗑️</span>Kachra +10</div>
+<div class="g-card" onclick="solveGame(this,25)"><span class="emoji">🏥</span>Doctor +25</div>
+<div class="g-card" onclick="solveGame(this,30)"><span class="emoji">📶</span>Network +30</div>
+</div>
+<p id="gameMsg" style="color:#FFD600;font-weight:900;margin-top:10px"></p>
+<button onclick="location.reload()" style="background:#FFD600;padding:11px 22px;border:none;border-radius:12px;font-weight:900;margin-top:8px">🔄 Parat Khela</button>
+</div>
+
+<div class="form-app" id="form">
+<h2>➕ Samsya Takha + 📸 Photo - VIRAL KARA! 🔥</h2>
+<input id="title" placeholder="Samsya kay aahe?">
+<select><option>💧 Pani</option><option>🛣️ Rasta</option><option>💡 Light</option><option>🗑️ Kachra</option><option>Itar</option></select>
+<input id="name" placeholder="Tumche Naav">
+<div style="background:white;border:2px dashed #000;border-radius:14px;padding:14px;text-align:center"><label for="camInput" style="background:#7C4DFF;color:white;padding:10px 18px;border-radius:10px;font-weight:900;cursor:pointer;display:inline-block">📷 CAMERA UGHDA</label><input type="file" id="camInput" accept="image/*" capture="camera" onchange="showPhoto(event)" style="display:none"><img id="preview" style="width:100%;max-height:220px;border-radius:10px;margin-top:10px;display:none"><p id="photoMsg" style="color:green;font-weight:bold"></p></div>
+<button onclick="add()">🚀 Pathva - VIRAL KARA!</button>
+<p id="msg" style="font-weight:bold;margin-top:8px"></p>
+</div>
+
+<div style="text-align:center;padding:10px;color:#888;font-size:12px">Made with ❤️ for Smart Baburdi Ghumat | 12.5K Followers | 50K Views</div>
+
+<!-- BOTTOM NAV - APP SARKHA! -->
+<div class="bottom-nav">
+<div class="active" onclick="window.scrollTo(0,0)"> <span class="ic">🏠</span> Home </div>
+<div onclick="document.getElementById('reels').scrollIntoView()"> <span class="ic">▶️</span> Reels </div>
+<div onclick="document.getElementById('form').scrollIntoView()"><div class="center-btn">+</div> Samsya </div>
+<div onclick="document.getElementById('sheti').scrollIntoView()"> <span class="ic">🌾</span> Sheti </div>
+<div onclick="document.getElementById('game').scrollIntoView()"> <span class="ic">🎮</span> Game </div>
+</div>
+
+<button class="float-voice" onclick="bol('नमस्कार! स्मार्ट बाभुर्डी घुमट मध्ये तुमचे स्वागत आहे!')">🔊</button>
+<div id="bigHeart" class="heart">❤️</div>
+
+<script>
+let photoURL="";
+function showPhoto(e){let f=e.target.files[0];if(f){photoURL=URL.createObjectURL(f);let p=document.getElementById('preview');p.src=photoURL;p.style.display="block";document.getElementById('photoMsg').innerText="✅ Photo Lagla!";}}
+function add(){let t=document.getElementById('title').value;let n=document.getElementById('name').value;if(t==""){alert("Samsya liha!");return;}let img=photoURL||"pani.jpg";document.getElementById('list').innerHTML+=`<div class="card-app"><img src="${img}" ondblclick="likeDouble(this)"><div class="card-pad"><span class="badge red">🆕 NAVIN!</span><h3>${t}</h3><p>👤 ${n} • Atta</p><div class="actions"><button class="like" onclick="likeBtn(this)">❤️ <span>0</span></button><button class="cmt" onclick="toggleCmt(this)">💬 Comment</button><button class="share" onclick="shareIt('${t}')">↗️ Share</button></div><div class="comment-box"><input placeholder="Comment liha..." onkeydown="if(event.key==='Enter'){addCmt(this)}"><div></div></div></div></div>`;document.getElementById('msg').innerText="✅ Samsya Nondavli! VIRAL honar! 🔥";bol('तुमची समस्या नोंदवली, आता व्हायरल होणार!');showHeart();}
+function filter(){let v=document.getElementById('search')?document.getElementById('search').value.toLowerCase():'';document.querySelectorAll('.card-app').forEach(c=>{c.style.display=c.innerText.toLowerCase().includes(v)?"block":"none"});}
+let score=0,solvedCount=0;
+function solveGame(el,pts){if(el.classList.contains('solved'))return;el.classList.add('solved');el.innerHTML="✅ SOLVED!<br>+"+pts;score+=pts;solvedCount++;document.getElementById('score').innerText=score;document.getElementById('solved').innerText=solvedCount;bol('अभिनंदन! समस्या सुटली');showHeart();if(solvedCount==6){document.getElementById('gameMsg').innerText="🏆 TU BEST SARPANCH!";bol('तू बेस्ट सरपंच आहेस!');}}
+function havaman(){document.getElementById("havaman").innerHTML="Aaj: 32°C Un<br>Udya: Paus!<br>Parva: Un";bol('आज ऊन आहे, उद्या हलका पाऊस पडणार आहे, पीक झाका');}
+function vikriAdd(){let n=document.getElementById("pikNav").value;let b=document.getElementById("pikBhav").value;if(n==""||b==""){alert("Pik ani Bhav liha!");return;}document.getElementById("vikriList").innerHTML+="<p>✅ "+n+" - ₹"+b+" - Vikrila!</p>";bol(n+' विक्रीला ठेवले आहे');document.getElementById("pikNav").value="";document.getElementById("pikBhav").value="";}
+function janavarAlert(){document.getElementById("janavar").innerHTML="⚠️ Ratri Dukkar aale!";bol('लक्ष द्या, रात्री डुक्कर आले होते');}
+function likeBtn(btn){let s=btn.querySelector('span');let n=parseInt(s.innerText);if(btn.classList.contains('liked')){s.innerText=n-1;btn.classList.remove('liked');}else{s.innerText=n+1;btn.classList.add('liked');showHeart();bol('लाईक केले, धन्यवाद!');}}
+function likeDouble(img){showHeart();}
+function showHeart(){let h=document.getElementById('bigHeart');h.style.display='block';setTimeout(()=>{h.style.display='none'},600);}
+function toggleCmt(btn){let box=btn.closest('.card-pad').querySelector('.comment-box');box.style.display=box.style.display==='block'?'none':'block';}
+function addCmt(inp){let list=inp.parentElement.querySelector('div');list.innerHTML+="<br>💬 Tu: "+inp.value;inp.value="";bol('कमेंट टाकली!');}
+function shareIt(txt){alert('📤 "'+txt+'" Share zale!');bol('शेअर केले!');}
+function followHero(btn){if(btn.innerText.includes('FOLLOW')){btn.innerText='✅ FOLLOWING ❤️';bol('फॉलो केले, धन्यवाद!');}else{btn.innerText='⭐ FOLLOW';}}
+function doctorAI(){alert('🧑‍🌾 Krishi Doctor AI: Ya panala Karpa Rog aahe! Copper aushadh mara. Gavatalya Krishi Seva Kendra madhe milel - Rs. 120');bol('या पानाला करपा रोग आहे, कॉपर औषध मारा');}
+function bookTractor(){alert('🚜 Tractor Book zala! Udya sakali 8 vajta - Baburdi Ghumat - Rs. 800 / tas');bol('ट्रॅक्टर बुक झाला, उद्या सकाळी आठ वाजता येईल');}
+// 🤖 AI MITRA
+function askAI(){let q=document.getElementById('aiInput').value.toLowerCase();let ans="";if(q.includes('kanda') && q.includes('pivla')) ans="🤖 Kanda pivla zala mhanje Nitrogen kami aahe! Urea taka, aani pani kami dya. 2 divasat farak disel!";else if(q.includes('paus')||q.includes('havaman')) ans="🤖 Udya halka paus padnar aahe! Pik jhaka, aani udya pani deu naka!";else if(q.includes('bhav')||q.includes('kanda')) ans="🤖 Aaj Kanda la 45 rupaye bhav aahe, udya vadhnar aahe! 2 divas thamba!";else if(q.includes('rog')||q.includes('pan')) ans="🤖 Panacha photo Krishi Doctor la dakhva, to rog sangel aani aushadh pan sangel!";else if(q.includes('pani')) ans="🤖 Mati 30% koradi aahe, aaj pani dya, udya nako! Pani vachva!";else ans="🤖 Khup chan prashna! Sarpanch la vicharun sangto, pan sadhya - Pani vachva, Pik vima kadha, aani Bajar Bhav roj bagha!";document.getElementById('aiChat').innerHTML=ans;bol(ans.replace('🤖',''));document.getElementById('aiInput').value="";}
+function voiceAI(){let rec=new (window.SpeechRecognition||window.webkitSpeechRecognition)();rec.lang='mr-IN';document.getElementById('aiChat').innerText="🎤 Bola... AI aiktoy...";rec.onresult=function(e){let txt=e.results[0][0].transcript;document.getElementById('aiInput').value=txt;askAI();};rec.start();}
+let marathiVoice=null;
+function loadVoice(){let voices=speechSynthesis.getVoices();marathiVoice=voices.find(v=>v.lang==='mr-IN')||voices.find(v=>v.lang.startsWith('mr'))||voices.find(v=>v.name.toLowerCase().includes('marathi'))||voices.find(v=>v.name.toLowerCase().includes('swara'))||voices.find(v=>v.lang==='hi-IN');}
+speechSynthesis.onvoiceschanged=loadVoice;loadVoice();
+function bol(text){speechSynthesis.cancel();let msg=new SpeechSynthesisUtterance(text);msg.lang='mr-IN';if(marathiVoice)msg.voice=marathiVoice;msg.rate=0.85;speechSynthesis.speak(msg);}
+function voiceSamsya(){voiceAI();}
+</script>
+</body>
+</html>
